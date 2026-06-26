@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Critter Chronologer",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/user/customer",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ada\",\n  \"phoneNumber\": \"555-0100\",\n  \"notes\": \"Prefers morning appointments\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Pet",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/pet",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"CAT\",\n  \"name\": \"Pixel\",\n  \"ownerId\": 1,\n  \"birthDate\": \"2022-05-01\",\n  \"notes\": \"Friendly\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/user/employee",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Riley\",\n  \"skills\": [\"FEEDING\", \"WALKING\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "Set Employee Availability",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/user/employee/1",
+        "body": {
+          "mode": "raw",
+          "raw": "[\"MONDAY\", \"WEDNESDAY\"]"
+        }
+      }
+    },
+    {
+      "name": "Find Available Employees",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/user/employee/availability",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"skills\": [\"FEEDING\"],\n  \"date\": \"2026-07-13\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Schedule",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/schedule",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeIds\": [1],\n  \"petIds\": [1],\n  \"date\": \"2026-07-13\",\n  \"activities\": [\"FEEDING\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Schedules By Employee",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/schedule/employee/1"
+      }
+    },
+    {
+      "name": "Get Schedules By Pet",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/schedule/pet/1"
+      }
+    },
+    {
+      "name": "Get Schedules By Customer",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/schedule/customer/1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
